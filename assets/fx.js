@@ -68,7 +68,7 @@
 
   /* The Front Page: top stories rotation */
   var stage=document.getElementById('frStage');
-  if(stage){api('posts/',{limit:5,filter:'tag:-dc-answers+feature_image:-null',fields:'id,title,slug,feature_image,custom_excerpt,primary_tag,published_at',include:'tags'}).then(function(d){var ps=d.posts||[];if(!ps.length)return;
+  if(stage){api('posts/',{limit:15,filter:'tag:-dc-answers+feature_image:-null',fields:'id,title,slug,feature_image,custom_excerpt,primary_tag,published_at',include:'tags'}).then(function(d){var ps=(d.posts||[]).filter(function(p){return p.feature_image&&!/-card-/.test(p.feature_image)}).slice(0,5);if(!ps.length)return;
     stage.innerHTML=ps.map(function(p,i){return '<article class="fr-slide'+(i?'':' on')+'"><div class="bg"><img src="'+img(p.feature_image,2000)+'" alt=""'+(i?' loading="lazy"':'')+'></div><div class="fr-copy"><span class="n">0'+(i+1)+'</span><span class="tagpill">'+esc(p.primary_tag?p.primary_tag.name:'News')+'</span><h2>'+esc(p.title).split(' ').map(function(w){return '<span class="w"><span>'+w+'</span></span>'}).join(' ')+'</h2><p>'+esc(p.custom_excerpt||'')+'</p></div><a class="cover" data-cursor="Read" href="'+(window.WDCM_LIVE?'/'+p.slug+'/':'article.html?s='+encodeURIComponent(p.slug))+'" aria-label="'+esc(p.title)+'"></a></article>'}).join('');
     var bars=document.getElementById('frBars');bars.innerHTML=ps.map(function(_,i){return '<button aria-label="Story '+(i+1)+'"><i></i></button>'}).join('');
     var slides=[].slice.call(stage.children),bs=[].slice.call(bars.children),cur=0,tl=null,DUR=3.4;
@@ -126,9 +126,8 @@
         document.body.style.setProperty('--mood',dk.join(','));document.body.style.setProperty('--moodl',lt.join(','))}catch(e){}};
         hi.crossOrigin='anonymous';if(hi.complete&&hi.naturalWidth){var t=new Image();t.crossOrigin='anonymous';t.onload=function(){hi=t;go()};t.src=hi.src}else hi.addEventListener('load',go)}
       if(!G||reduce)return;
-      c.querySelectorAll('figure').forEach(function(f){f.classList.add('rv');var im=f.querySelector('img');
-        G.to(f,{clipPath:'inset(0% 0% 0% 0% round 6px)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 85%',once:true}});
-        if(im)G.to(im,{scale:1,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 85%',once:true}})});
+      c.querySelectorAll('figure').forEach(function(f){f.classList.add('rv');
+        G.to(f,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 88%',once:true}})});
       var hs=[].slice.call(c.querySelectorAll('h2,h3'));hs.forEach(function(h){h.classList.add('rv');G.to(h,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
       c.querySelectorAll('blockquote').forEach(function(q){var w=q.textContent.trim().split(/\s+/);q.innerHTML=w.map(function(x){return '<span style="display:inline-block;opacity:.12">'+esc(x)+'</span>'}).join(' ');
         G.to(q.querySelectorAll('span'),{opacity:1,stagger:.06,ease:'none',scrollTrigger:{trigger:q,start:'top 80%',end:'bottom 45%',scrub:true}})});

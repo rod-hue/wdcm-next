@@ -1,0 +1,262 @@
+{{!< default}}
+{{!-- CLSB Politics video hub, page slug "clsb-politics". Videos play on the page.
+     The list comes from YouTube's player API; SEED_VIDEOS is the instant/fallback list. --}}
+<style>
+.cl-wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.cl-stage{margin-top:clamp(28px,4vw,50px);display:grid;grid-template-columns:minmax(0,1fr) 380px;background:var(--night);color:#f1ede4;border-radius:16px;overflow:hidden}
+.cl-main{min-width:0}
+.cl-frame{position:relative;aspect-ratio:16/9;background:#000}
+.cl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cl-now{padding:22px clamp(18px,2vw,30px) 26px;display:grid;gap:8px}
+.cl-now h2{font-family:var(--serif);font-weight:800;font-size:clamp(22px,2.2vw,34px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+.cl-now .mono,.cl-up .mono{color:var(--gold2)}
+.cl-up{position:relative;border-left:1px solid var(--line-d);min-width:0}
+.cl-up-in{position:absolute;inset:0;display:flex;flex-direction:column}
+.cl-up-in>.mono{padding:20px 20px 14px;border-bottom:1px solid var(--line-d)}
+.cl-list{list-style:none;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.cl-list a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line-d);transition:background .25s}
+.cl-list a:hover{background:var(--night2)}
+.cl-list a[aria-current]{background:var(--night3);box-shadow:inset 3px 0 0 var(--gold)}
+.cl-list img{width:120px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--night2)}
+.cl-list b{display:block;font-weight:600;font-size:14.5px;line-height:1.32}
+.cl-list .mono{display:block;margin-top:5px;font-size:10px;color:#a9b0c0}
+.cl-list a:focus-visible,.cl-page .wd-card:focus-visible,.cl-more:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.cl-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(52px,6vw,84px);padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.cl-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,3.4vw,52px);line-height:1;letter-spacing:-.02em}
+.cl-page .wd-grid{padding-left:0;padding-right:0;padding-bottom:0}
+.cl-page .cl-vid .wd-ph{position:relative;aspect-ratio:16/9}
+.cl-page .cl-vid .wd-ph::after{content:"";position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b1428'%3E%3Cpath d='M9 7l9 5-9 5z'/%3E%3C/svg%3E") center/26px no-repeat;transition:transform .35s}
+.cl-page .cl-vid:hover .wd-ph::after{transform:scale(1.12)}
+.cl-page .wd-tx .mono{color:var(--muted)}
+.cl-page .wd-tx h3{font-family:var(--serif);font-weight:800;font-size:clamp(19px,1.5vw,23px);line-height:1.18;color:var(--ink)}
+.cl-more{display:block;margin:34px auto 0;padding:14px 26px;border-radius:999px;border:1px solid var(--ink);font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.cl-more:hover{background:var(--ink);color:var(--paper)}
+.cl-more[hidden]{display:none}
+.cl-band{margin-top:clamp(52px,6vw,84px);background:var(--night);color:#f1ede4}
+.cl-band .cl-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);padding-top:clamp(44px,5vw,76px);padding-bottom:clamp(44px,5vw,76px)}
+.cl-band h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,2.6vw,40px);line-height:1.08;margin-bottom:16px}
+.cl-band p{color:#c9cdd6;font-size:17px;line-height:1.6;max-width:62ch}
+.cl-band p+p{margin-top:12px}
+.cl-form{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.cl-form input{flex:1 1 200px;min-width:0;padding:14px 20px;border-radius:999px;border:1px solid rgba(233,214,160,.4);background:var(--night2);color:#f1ede4;font:400 16px var(--sans)}
+.cl-form input::placeholder{color:#a9b0c0}
+.cl-form .sub-btn{padding:14px 24px;font-size:15px}
+.cl-msg{display:none;margin-top:14px}
+.cl-form.success~.cl-ok,.cl-form.error~.cl-err{display:block}
+.cl-page{padding-bottom:clamp(70px,8vw,110px)}
+.cl-page .ad-zone,.cl-page .wamz-slot{margin-top:clamp(36px,4vw,56px)}
+.cl-page .ad-label{display:block;margin-bottom:8px;font:400 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* no blank gap when an ad does not fill (keeps its width so ads can still measure it) */
+.cl-page .ad-zone:not(:has(ins[data-ad-status="filled"])){height:0;margin:0;overflow:hidden}
+.cl-page .wd-hero{padding-top:clamp(32px,4.4vw,64px)}
+@media (max-width:1000px){.cl-stage{grid-template-columns:minmax(0,1fr)}.cl-up{border-left:0;border-top:1px solid var(--line-d)}.cl-up-in{position:static}.cl-list{max-height:372px}}
+@media (max-width:760px){.cl-band .cl-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cl-stage{margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);border-radius:0}.cl-list a{padding:12px var(--pad)}}
+@media (prefers-reduced-motion:reduce){.cl-page *{transition:none!important}}
+</style>
+{{> header}}
+{{#post}}
+<main class="cl-page" id="wdPage">
+  <header class="wd-hero wd-author">
+    <img class="wd-av" src="https://yt3.googleusercontent.com/3H8qSSqfJ_J3VCMbxbRQQBoWd_key8C0gRXC9EIirfQJTOrT8MRt1LzxHsOOQs6xX7yG6njhTQ=s352-c-k-c0x00ffffff-no-rj" alt="Sean Briscoe of CLSB Politics" width="140" height="140">
+    <div class="wd-auth-meta">
+      <span class="mono gold-txt">Featured channel</span>
+      <h1>{{title}}</h1>
+      <p class="wd-dek">Political analysis covering campaigning, candidates, polling, policy, and the issues shaping our country. Watch every episode right here on Washington DC Magazine.</p>
+      <div class="wd-auth-links mono"><a href="https://www.youtube.com/@CLSBPolitics" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+    </div>
+  </header>
+
+  <div class="cl-wrap">
+    <section class="cl-stage" id="clStage" aria-label="Video player">
+      <div class="cl-main">
+        <div class="cl-frame"><iframe id="clPlayer" title="CLSB Politics video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="cl-now"><h2 id="clTitle"></h2><span class="mono" id="clMeta"></span></div>
+      </div>
+      <div class="cl-up"><div class="cl-up-in"><span class="mono">Episodes</span><ol class="cl-list" id="clList"></ol></div></div>
+    </section>
+
+    {{> ad-leaderboard}}
+
+    <div class="cl-head"><h2>Latest episodes</h2><span class="mono muted" id="clCount"></span></div>
+    <div class="wd-grid" id="clGrid"></div>
+    <button class="cl-more" id="clMore" type="button" hidden>Show more episodes</button>
+  </div>
+
+  <section class="cl-band">
+    <div class="cl-wrap">
+      <div>
+        <h2>About CLSB Politics</h2>
+        <p>CLSB Politics dives deep into the political landscape, breaking down complex issues into clear, engaging analysis. From campaign strategy and polling data to policy debates and grassroots activism, this channel delivers the political insight you need to stay informed and engaged.</p>
+        <p>New episodes are added here automatically.</p>
+      </div>
+      <div>
+        <h2>Politics in your inbox</h2>
+        <p>Join readers getting our Tuesday and Friday newsletter.</p>
+        <form class="cl-form" data-members-form="subscribe">
+          <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" data-members-email required>
+          <button class="sub-btn gold" type="submit">Subscribe free</button>
+        </form>
+        <p class="cl-msg cl-ok" role="status">Check your inbox to confirm your subscription.</p>
+        <p class="cl-msg cl-err" role="alert">That didn&rsquo;t go through. Please check your email and try again.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cl-wrap">
+    <div class="cl-head"><h2>DC politics stories</h2><a class="mono" href="/tag/politics/">All politics</a></div>
+    <div class="wd-grid">
+      {{#get "posts" filter="tag:politics" limit="3" order="published_at desc"}}{{#foreach posts}}
+      <a class="wd-card" href="{{url}}">
+        {{#if feature_image}}<div class="wd-ph"><img src="{{img_url feature_image size="m"}}" alt="{{title}}" loading="lazy"></div>{{/if}}
+        <div class="wd-tx"><h3>{{title}}</h3><span class="mono">{{date published_at format="MMM D, YYYY"}}</span></div>
+      </a>
+      {{/foreach}}{{/get}}
+    </div>
+    {{> ad-leaderboard}}
+  </div>
+</main>
+{{/post}}
+{{> footer}}
+<script src="{{asset "theme.js"}}"></script>
+<script src="{{asset "faces.js"}}"></script>
+<script>
+(function() {
+  'use strict';
+  var CHANNEL_ID = 'UCafgcogjwPrC-uIipSp4blQ';
+  var FIRST = 9, STEP = 6;
+
+  // Shown instantly and used if YouTube can't be reached
+  var SEED_VIDEOS = [
+    { id: "7jnWE-5WJ70", title: "Who is responsible with AI goes wrong Texas", date: '2026-12-19' },
+    { id: "sBlTqhVVCk8", title: "Texas Government and AI", date: '2026-12-18' },
+    { id: "jlnP88xrEFg", title: "The Senate has just overruled Trumps Veto on the Epstein Files 2.0", date: '2026-12-17' },
+    { id: "SV1CMdmlVrc", title: "Congress Overrides the Epstein 2.0 Trump Veto", date: '2026-12-17' },
+    { id: "z08VKkdh6J4", title: "Trump Vetoed the Epstein Bill 2.0", date: '2026-12-17' },
+    { id: "uV5G8VoKe3Y", title: "My take on the G20.", date: '2026-12-16' },
+    { id: "F262ivnepZ4", title: "Should Texas Schools Teach Students How to Use Artificial Intelligence?", date: '2026-12-15' },
+    { id: "Wz1DrglwrEo", title: "Texas is taking on AI and Healthcare and Patient Disclosure.", date: '2026-12-14' },
+    { id: "5-qh81l-IgQ", title: "Texas Public Opinion Research – Post-2026 Election Poll", date: '2026-12-12' },
+    { id: "aNEa-46XDzE", title: "Did Israel Government Change?", date: '2026-12-11' },
+    { id: "sND5vN0ZXtI", title: "Who Will Lead the Progressive Movement in 2028?", date: '2026-12-09' },
+    { id: "lbHz-wtyJas", title: "Alexandria Ocasio-Cortez is all in for 2028!", date: '2026-12-08' },
+    { id: "gUaMsgu0en8", title: "Meet the New Senate Democratic Leadership Team", date: '2026-12-07' },
+    { id: "9ckjxlBE_hA", title: "Schumer Is Out.", date: '2026-12-06' },
+    { id: "M-3_vuAeIdc", title: "The Nvidia Scandal", date: '2026-12-04' },
+    { id: "5-mUHDg4DVY", title: "Project 2025 and the FAA", date: '2026-12-03' },
+    { id: "63y3oM6B5Yg", title: "Who voted for Van Hollen?", date: '2026-12-02' },
+    { id: "tQajf-X9ygk", title: "Chuck Shumer is leader of the Senate", date: '2026-12-01' }
+  ];
+
+  var $ = function(id) { return document.getElementById(id); };
+  var allVideos = [], shown = 0, current = '', userPicked = false;
+  var linkedId = new URLSearchParams(location.search).get('v');
+
+  function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmtDate(d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''; }
+  function href(v) { return '?v=' + encodeURIComponent(v.id); }
+
+  function mark() {
+    document.querySelectorAll('#clList a').forEach(function(a) {
+      if (a.dataset.vid === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  // auto = chosen by the page, not the visitor: no sound, no scrolling, no address change
+  function play(v, auto) {
+    if (!(auto && current === v.id)) $('clPlayer').src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) + '?rel=0' + (auto ? '' : '&autoplay=1');
+    current = v.id;
+    $('clTitle').textContent = v.title;
+    $('clMeta').textContent = fmtDate(v.date);
+    mark();
+    if (auto) return;
+    userPicked = true;
+    var top = $('clStage').getBoundingClientRect().top + scrollY - ($('mast') ? $('mast').offsetHeight : 0) - 16;
+    scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname + href(v));
+  }
+  function onPick(e) {
+    var a = e.target.closest('a[data-vid]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var v = allVideos.find(function(x) { return x.id === a.dataset.vid; });
+    if (v) { e.preventDefault(); play(v); }
+  }
+  $('clGrid').addEventListener('click', onPick);
+  $('clList').addEventListener('click', onPick);
+
+  function more() {
+    var end = Math.min(shown + (shown ? STEP : FIRST), allVideos.length);
+    $('clGrid').insertAdjacentHTML('beforeend', allVideos.slice(shown, end).map(function(v) {
+      return '<a class="wd-card cl-vid" data-vid="' + esc(v.id) + '" href="' + href(v) + '"><div class="wd-ph"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hq720.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.src=this.src.replace(\'hq720\',\'mqdefault\')"></div>' +
+        '<div class="wd-tx"><h3>' + esc(v.title) + '</h3>' + (v.date ? '<span class="mono">' + fmtDate(v.date) + '</span>' : '') + '</div></a>';
+    }).join(''));
+    shown = end;
+    $('clCount').textContent = shown + ' of ' + allVideos.length;
+    $('clMore').hidden = shown >= allVideos.length;
+  }
+  $('clMore').addEventListener('click', more);
+
+  function renderPage(videos) {
+    allVideos = videos; shown = 0; $('clGrid').innerHTML = '';
+    if (!userPicked) play(videos.find(function(v) { return v.id === linkedId; }) || videos[0], true);
+    more();
+    $('clList').innerHTML = videos.map(function(v) {
+      return '<li><a data-vid="' + esc(v.id) + '" href="' + href(v) + '"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><div><b>' + esc(v.title) + '</b>' + (v.date ? '<span class="mono">' + fmtDate(v.date) + '</span>' : '') + '</div></a></li>';
+    }).join('');
+    mark();
+  }
+  renderPage(SEED_VIDEOS);
+
+  // Background refresh from YouTube itself (no third-party proxies)
+  // The player API lists the channel's newest full videos (UULF = uploads without
+  // Shorts or live streams). Titles for new ones come from YouTube's oEmbed.
+  var LIST_ID = 'UULF' + CHANNEL_ID.slice(2);
+
+  function refreshFrom(ids) {
+    var known = {};
+    SEED_VIDEOS.forEach(function(v) { known[v.id] = v; });
+    ids = ids.slice(0, 18);
+    if (!ids.length || ids.join() === SEED_VIDEOS.slice(0, ids.length).map(function(v){ return v.id; }).join()) return;
+    Promise.all(ids.map(function(id) {
+      if (known[id]) return known[id];
+      return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+        .then(function(r) { if (!r.ok) throw new Error(''); return r.json(); })
+        .then(function(d) { return { id: id, title: d.title.replace(/#\S+/g, '').trim(), date: '' }; })
+        .catch(function() { return null; });
+    })).then(function(videos) {
+      videos = videos.filter(Boolean);
+      if (videos.length) renderPage(videos);
+    });
+  }
+
+  function bgRefresh() {
+    var box = document.createElement('div');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:fixed;left:-900px;top:0;width:220px;height:220px;visibility:hidden';
+    var slot = document.createElement('div');
+    box.appendChild(slot);
+    document.body.appendChild(box);
+    new YT.Player(slot, { width: 220, height: 220, playerVars: { listType: 'playlist', list: LIST_ID }, events: {
+      onReady: function(e) {
+        var tries = 0, t = setInterval(function() {
+          var ids = e.target.getPlaylist && e.target.getPlaylist();
+          if ((ids && ids.length) || ++tries > 40) {
+            clearInterval(t);
+            box.remove();
+            refreshFrom(ids || []);
+          }
+        }, 250);
+      }
+    } });
+  }
+
+  setTimeout(function() {
+    if (window.YT && YT.Player) return bgRefresh();
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function() { if (prev) prev(); bgRefresh(); };
+    var api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(api);
+  }, 500);
+
+})();
+</script>

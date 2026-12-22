@@ -30,12 +30,65 @@
 <header class="mast" id="mast">
   <a class="brand" href="./" aria-label="Washington DC Magazine home">
     <img class="logo logo-d" src="assets/logo@2x.png" alt="Washington DC Magazine" width="913" height="120"><img class="logo logo-l" src="assets/logo-light@2x.png" alt="" width="913" height="120">
+    <span class="mast-tag mono">America&rsquo;s Magazine</span>
   </a>
   <nav class="sections" id="sectionsNav" aria-label="Sections"></nav>
   <div class="mast-actions">
     <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
-    <a class="sub-btn" href="https://www.washingtondcmagazine.com/#/portal/signup" target="_blank" rel="noopener">Subscribe free</a>
+    <a class="sub-btn gold" href="https://www.washingtondcmagazine.com/donate/">Donate</a>
+    <a class="sub-btn" href="https://www.washingtondcmagazine.com/#/portal/signup" target="_blank" rel="noopener">Subscribe<span class="sub-free"> free</span></a>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mb-o" d="M4 7h16M4 12h16M4 17h16"/><path class="mb-x" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <!-- phone and tablet menu: filled from the desktop sections when it opens -->
+  <div class="m-menu" id="mMenu" hidden>
+    <nav id="mNav" aria-label="Menu"></nav>
+    <div class="m-act">
+      <button class="sub-btn ghost-ink" id="mSearch" type="button">Search</button>
+      <a class="sub-btn gold" href="https://www.washingtondcmagazine.com/donate/">Donate</a>
+    </div>
+  </div>
+  <style>
+  .menu-btn,.m-menu{display:none}
+  .mast .mast-actions .sub-btn{gap:.28em}
+  .mb-x,.menu-btn[aria-expanded="true"] .mb-o{display:none}
+  .menu-btn[aria-expanded="true"] .mb-x{display:block}
+  @media (max-width:1330px){
+    .mast{justify-content:space-between}.mast .sections{display:none}
+    .mast .menu-btn{display:grid;width:40px;height:40px;flex:none}
+    .m-menu:not([hidden]){display:block;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;padding:6px var(--pad) 26px;background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink);box-shadow:0 30px 50px -30px rgba(11,20,40,.5)}
+    .m-menu nav{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+    .m-menu nav>a,.m-grp>b{font-family:var(--serif);font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+    .m-menu nav>a{display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--line)}
+    .m-grp{padding:16px 0 8px;border-bottom:1px solid var(--line)}
+    .m-grp a{display:flex;align-items:center;min-height:44px;font-size:16px;color:var(--ink2)}
+    .m-menu a[aria-current]{color:#8a6a28}
+    .m-act{display:flex;gap:10px;margin-top:20px}
+    .mast .m-act .sub-btn{flex:1;justify-content:center;padding:14px 18px;font-size:15px;color:var(--night)}
+    .mast .m-act .ghost-ink{background:transparent;border:1px solid var(--ink)}
+  }
+  @media (min-width:701px) and (max-width:1330px){.m-menu nav{grid-template-columns:repeat(4,1fr)}.m-act{max-width:420px}}
+  @media (min-width:561px) and (max-width:800px){.mast .brand .logo{height:28px}.mast{gap:16px}}
+  @media (max-width:700px){.mast .mast-actions .sub-btn.gold{display:none}}
+  @media (max-width:430px){.sub-free,.mast #searchBtn{display:none}.mast .mast-actions .sub-btn{padding:11px 15px;font-size:13px}}
+  @media (max-width:345px){.mast .brand .logo{height:20px}.mast .mast-actions .sub-btn{padding:10px;font-size:12px}}
+  </style>
+  <script>
+  (function(){
+    var b=document.getElementById('menuBtn'),m=document.getElementById('mMenu'),n=document.getElementById('mNav'),src=document.getElementById('sectionsNav');
+    function link(a,t){var x=document.createElement('a');x.href=a.getAttribute('href');x.textContent=t||a.textContent.trim();if(a.getAttribute('aria-current'))x.setAttribute('aria-current','page');return x}
+    function fill(){n.textContent='';[].forEach.call(src.children,function(c){
+      if(c.classList.contains('nav-dd')){var g=document.createElement('div'),t=document.createElement('b');g.className='m-grp';t.textContent=c.querySelector('a').textContent.trim();g.appendChild(t);
+        [].forEach.call(c.querySelectorAll('.nav-dd-menu a'),function(a){g.appendChild(link(a))});n.appendChild(g)}
+      else{var a=c.matches('a')?c:c.querySelector('a');if(a)n.appendChild(link(a))}})}
+    function set(o){if(o)fill();m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu')}
+    b.addEventListener('click',function(){set(m.hidden)});
+    n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    document.getElementById('mSearch').addEventListener('click',function(){set(false);document.getElementById('searchBtn').click()});
+    document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('#mast'))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+    matchMedia('(min-width:1331px)').addEventListener('change',function(e){if(e.matches)set(false)});
+  })();
+  </script>
 </header>
 
 <main>
@@ -47,6 +100,7 @@
       <div class="fr-nav"><button id="frPrev" aria-label="Previous story">&larr;</button><button id="frNext" aria-label="Next story">&rarr;</button></div>
     </div>
   </section>
+  <div data-wdcm-ad="leaderboard"></div>
   <!-- THE SCOREBOARD -->
   <section class="scores" id="scores" aria-label="DC sports scoreboard">
     <div class="sc-head"><span class="mono gold-txt"><i class="live-dot"></i> The Scoreboard</span><h2>Washington&rsquo;s teams, <em>live.</em></h2></div>
@@ -135,7 +189,7 @@
       <video class="cine-vid" id="cineVid" muted loop playsinline autoplay preload="auto" poster="assets/film/hero.jpg" data-q="assets/film/hero"></video>
       <div class="cine-ui">
         <span class="mono gold-txt">Washington DC Magazine &middot; Est. 2026</span>
-        <p class="cine-line">America&rsquo;s magazine from the capital. <em>Every story, every hour.</em></p>
+        <p class="cine-line">America&rsquo;s Magazine. <em>Every story, every hour.</em></p>
         <a class="sub-btn big" href="https://www.washingtondcmagazine.com/#/portal/signup" target="_blank" rel="noopener">Subscribe free</a>
       </div>
     </div>

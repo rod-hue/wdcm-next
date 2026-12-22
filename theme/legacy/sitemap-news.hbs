@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{{#get "posts" limit="50" order="published_at desc" filter="visibility:public+published_at:>now-2d"}}{{#foreach posts}}<url>
+<loc>{{url absolute="true"}}</loc>
+<news:news>
+<news:publication><news:name>Washington DC Magazine</news:name><news:language>en</news:language></news:publication>
+<news:publication_date>{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}</news:publication_date>
+<news:title>{{title}}</news:title>
+</news:news>
+</url>
+{{/foreach}}{{/get}}</urlset>

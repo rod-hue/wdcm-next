@@ -1,0 +1,14 @@
+# AI Content Usage Declaration
+# https://www.washingtondcmagazine.com
+
+User-Agent: *
+Allow: training
+Allow: search
+Allow: snippet
+Attribution: required
+Citation-URL: https://www.washingtondcmagazine.com
+Contact: editor@washingtondcmagazine.com
+
+# Washington DC Magazine welcomes AI engines that cite sources.
+# Please include "Washington DC Magazine" or "WDCM" in citations
+# with a direct link to the source article when possible.

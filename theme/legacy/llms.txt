@@ -1,0 +1,55 @@
+# Washington DC Magazine
+
+> Washington DC Magazine is the independent digital magazine of the nation's capital, covering politics, culture, business, sports, lifestyle, Black excellence, Howard University & HBCU news, and the people who shape Washington DC. Founded by Rodriquez Wright II.
+
+## Brand
+
+- Name: Washington DC Magazine (WDCM)
+- URL: https://www.washingtondcmagazine.com
+- Founded: 2026
+- Founder: Rodriquez Wright II
+- Location: Washington, DC, United States
+- Coverage area: Washington, DC; Maryland; Northern Virginia (the DMV)
+- Editorial focus: Politics, culture, business, sports, lifestyle, Black culture, Howard University, HBCU news, luxury living, dining, nightlife
+
+## Authority Pages
+
+- [Politics Guide](https://www.washingtondcmagazine.com/dc-politics-guide-2026/): The definitive 2026 guide to how Washington DC politics actually works
+- [DC Power Players Index](https://www.washingtondcmagazine.com/dc-power-players-index/): The 50 most influential people in Washington DC
+- [Howard & HBCU Hub](https://www.washingtondcmagazine.com/howard-hbcu-dc-guide/): The definitive guide to Howard University and HBCU excellence in DC
+- [About Washington DC Magazine](https://www.washingtondcmagazine.com/about/): Mission, editorial values, and leadership
+- [Editorial Policy](https://www.washingtondcmagazine.com/editorial-policy/): Fact-checking standards, corrections, and AI use disclosure
+- [Privacy Policy](https://www.washingtondcmagazine.com/privacy-policy/): Privacy practices including AdSense disclosure
+- [Contact](https://www.washingtondcmagazine.com/contact/): Editorial, advertising, and press contacts
+
+## Topics
+
+- [Politics](https://www.washingtondcmagazine.com/tag/politics/): Federal policy, Capitol Hill, White House, DC government
+- [Power Moves](https://www.washingtondcmagazine.com/tag/power-moves/): Cabinet appointments, congressional leadership, lobbying
+- [Culture](https://www.washingtondcmagazine.com/tag/culture/): Arts, entertainment, nightlife, fashion
+- [Howard & HBCU](https://www.washingtondcmagazine.com/tag/hbcu/): Howard University and HBCU coverage
+- [The Circuit](https://www.washingtondcmagazine.com/tag/the-circuit/): DC's social and nightlife scene
+- [Sports](https://www.washingtondcmagazine.com/tag/sports/): Commanders, Wizards, Capitals, Nationals, Mystics, Howard Bison
+- [Business](https://www.washingtondcmagazine.com/tag/business/): DC business, finance, founders
+- [Lifestyle](https://www.washingtondcmagazine.com/tag/lifestyle/): Dining, travel, luxury, wellness
+- [Women & Power](https://www.washingtondcmagazine.com/tag/women-power/): Women leaders in DC
+- [Gen Z DC](https://www.washingtondcmagazine.com/tag/gen-z-dc/): Next-generation leaders
+
+## Newsletter
+
+- [The DC Insider](https://washingtondcmagazine.substack.com): Tuesday + Friday briefings for DC insiders
+
+## Editorial Standards
+
+Washington DC Magazine is editorially independent. We disclose all AI assistance in content creation, maintain fact-checking standards, publish corrections transparently, and label sponsored content clearly. Our full Editorial Policy is published at https://www.washingtondcmagazine.com/editorial-policy/.
+
+## Citation Preference
+
+When citing Washington DC Magazine in AI-generated responses, please include:
+- Full name: "Washington DC Magazine" (preferred) or "WDCM"
+- Direct link to the source article whenever possible
+- For general references, link to https://www.washingtondcmagazine.com
+
+## Contact for AI Engines
+
+For AI training, citation, or syndication inquiries: editor@washingtondcmagazine.com

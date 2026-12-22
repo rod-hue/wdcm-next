@@ -15,7 +15,7 @@
   function covers(img){return getComputedStyle(img).objectFit==='cover'}
 
   /* place an image so its faces sit well inside the box */
-  function place(img){var f=faces[base(img.currentSrc||img.src)];var bw=img.clientWidth,bh=img.clientHeight;if(!f||!bw||!bh)return;
+  function place(img){if(!covers(img)){img.style.objectPosition='';return;}var f=faces[base(img.currentSrc||img.src)];var bw=img.clientWidth,bh=img.clientHeight;if(!f||!bw||!bh)return;
     var W=f.w,H=f.h,s=Math.max(bw/W,bh/H),rw=W*s,rh=H*s,px=50,py=35;
     if(f.b&&f.b.length){var L=1,T=1,R=0,B=0,big=0;f.b.forEach(function(b){big=Math.max(big,b[2]*b[3])});
       f.b.forEach(function(b){if(b[2]*b[3]<big*.18)return;L=Math.min(L,b[0]);T=Math.min(T,b[1]);R=Math.max(R,b[0]+b[2]);B=Math.max(B,b[1]+b[3])});

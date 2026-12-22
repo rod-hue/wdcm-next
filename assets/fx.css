@@ -99,8 +99,8 @@ html.lenis,html.lenis body{height:auto}
 .post .featured-cta{background:rgb(var(--mood))}
 .post .minibar{background:rgba(var(--mood),.94)}
 .mood-wash{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 85% 20%,rgba(var(--moodl),.10),transparent 70%),radial-gradient(50% 40% at 10% 80%,rgba(var(--mood),.08),transparent 70%)}
-.gh-content figure.rv{clip-path:inset(12% 6% 12% 6% round 12px)}
-.gh-content figure.rv img{transform:scale(1.15)}
+.gh-content figure.rv{opacity:0;transform:translateY(40px)}
+.gh-content figure img{width:100%;height:auto;object-fit:contain}
 .gh-content h2.rv,.gh-content h3.rv{opacity:0;transform:translateY(24px)}
 .chapters{position:fixed;left:var(--pad);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px;max-width:200px;opacity:0;transition:opacity .4s}
 .chapters.on{opacity:1}

@@ -7,9 +7,10 @@ import os, re, shutil, sys, zipfile, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'theme')
 OUT = os.path.join(T, 'dist', 'wdcm2')
-LEGACY = os.environ.get('WDCM_LEGACY', '')          # unpacked live wdcm theme, for legacy templates
+LEGACY = os.environ.get('WDCM_LEGACY') or os.path.join(T, 'legacy')  # ads.txt, ai.txt, news sitemap: must ship in every build
+assert os.path.exists(os.path.join(LEGACY, 'ads-txt.hbs')), 'legacy files missing: build would drop ads.txt and the news sitemap'
 MEDIA = 'https://rod-hue.github.io/wdcm-next/assets/'
-VERSION = '2.1.6'
+VERSION = '2.1.15'
 
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s):
@@ -59,7 +60,7 @@ hdr = hdr.replace('href="./"', 'href="{{@site.url}}/"').replace('href="https://w
 write(os.path.join(OUT, 'partials', 'header.hbs'), hdr)
 
 # ---------- templates ----------
-for f in ['default.hbs', 'page.hbs', 'tag.hbs', 'author.hbs', 'error.hbs', 'error-404.hbs']:
+for f in ['default.hbs', 'page.hbs', 'tag.hbs', 'author.hbs', 'error.hbs', 'error-404.hbs', 'page-clsb-politics.hbs']:
     shutil.copy(os.path.join(T, f), os.path.join(OUT, f))
 
 home = ghostify(body_of(idx))
@@ -91,24 +92,13 @@ assert '<div class="byline-card" id="authorCard"></div>' in post
 post = post.replace('<div class="byline-card" id="authorCard"></div>', BYLINE)
 schema = read(os.path.join(T, 'post-schema.hbs'))
 write(os.path.join(OUT, 'post.hbs'), '{{!< default}}\n{{#post}}\n' + schema + '<script>window.WDCM_SLUG="{{slug}}";</script>\n' + post + '{{/post}}\n' +
-      scripts(['article.js', 'fx.js', 'faces.js', 'fx2.js', 'theme.js']))
+      # Ghost's asset hash does not change between uploads, so article.js carries its own version: bump it when the file changes
+      scripts(['article.js', 'fx.js', 'faces.js', 'fx2.js', 'theme.js']).replace('{{asset "article.js"}}', '/assets/article.js?v=r1221a'))
 
 # ---------- legacy templates kept verbatim (routes + custom page template) ----------
 if LEGACY:
     for f in ['sitemap-news.hbs', 'ads-txt.hbs', 'ads.txt', 'llms.txt', 'ai.txt']:
         if os.path.exists(os.path.join(LEGACY, f)): shutil.copy(os.path.join(LEGACY, f), os.path.join(OUT, f))
-    # the CLSB politics page keeps its original design through a legacy layout
-    leg = read(os.path.join(LEGACY, 'default.hbs')).replace('{{asset "css/style.css"}}', '{{asset "legacy/css/style.css"}}') \
-        .replace('{{asset "js/main.js"}}', '{{asset "legacy/js/main.js"}}').replace('{{asset "js/dmv-rss.js"}}', '{{asset "legacy/js/dmv-rss.js"}}') \
-        .replace('{{asset "js/animations.js"}}', '{{asset "legacy/js/animations.js"}}')
-    write(os.path.join(OUT, 'legacy.hbs'), leg)
-    clsb = read(os.path.join(LEGACY, 'page-clsb-politics.hbs')).replace('{{!< default}}', '{{!< legacy}}')
-    write(os.path.join(OUT, 'page-clsb-politics.hbs'), clsb)
-    for d in ['css', 'js']:
-        shutil.copytree(os.path.join(LEGACY, 'assets', d), os.path.join(OUT, 'assets', 'legacy', d))
-    for f in os.listdir(os.path.join(LEGACY, 'partials')):
-        if not os.path.exists(os.path.join(OUT, 'partials', f)):
-            shutil.copy(os.path.join(LEGACY, 'partials', f), os.path.join(OUT, 'partials', f))
 
 pkg = {
     "name": "wdcm2", "description": "Washington DC Magazine, next-generation theme", "version": VERSION,

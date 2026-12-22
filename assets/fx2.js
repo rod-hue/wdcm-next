@@ -90,8 +90,7 @@
     if(ps.length>7&&hi&&(hi.currentSrc||hi.getAttribute('src'))){var pz=document.createElement('figure');pz.className='pause';
       pz.innerHTML='<div class="pz-frame"><img src="'+(hi.currentSrc||hi.getAttribute('src')||'').replace(/\/size\/w\d+\//,'/size/w2000/')+'" alt=""></div>'+(document.querySelector('.phero .cap')?'<figcaption class="mono">'+esc(document.querySelector('.phero .cap').textContent)+'</figcaption>':'');
       ps[Math.floor(ps.length*.72)].after(pz);
-      G.fromTo(pz.querySelector('.pz-frame'),{clipPath:'inset(18% 22% 18% 22% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',ease:'none',scrollTrigger:{trigger:pz,start:'top 90%',end:'center 50%',scrub:true}});
-      G.fromTo(pz.querySelector('img'),{scale:1.45},{scale:1,ease:'none',scrollTrigger:{trigger:pz,start:'top bottom',end:'bottom top',scrub:true}})}
+      G.fromTo(pz,{opacity:0,y:50},{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:pz,start:'top 88%',once:true}})}
 
     /* paragraphs rise in; subheads get a drawn gold divider */
     ps.forEach(function(p){G.from(p,{y:26,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 92%',once:true}})});

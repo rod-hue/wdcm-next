@@ -11,7 +11,7 @@
     {t:'Culture',k:'Music, film and the national conversation',f:'tag:[pop-culture,culture,music,arts-culture]',slug:'culture',lay:'gallery',film:'culture'},
     {t:'Food & Drink',k:'Where the capital eats now',f:'tag:food-drink',slug:'food-drink',lay:'menu',film:'food'}
   ];
-  var NAV=[['National','national-news'],['Politics','politics'],['Sports','dc-sports'],['Business','business'],['Culture','culture'],['Food & Drink','food-drink'],['DC Answers','dc-answers'],['Team','team',null,[['Editors','/editors/'],['Contributors','/contributors/'],['Special Contributors','/special-contributors/']]]];
+  var NAV=[['National','national-news'],['Politics','politics'],['Sports','dc-sports'],['Business','business'],['Culture','culture',null,[['All Culture','/tag/culture/'],['Food & Drink','/tag/food-drink/']]],['More','dc-answers',null,[['DC Answers','/tag/dc-answers/'],['Games','/games/']]],['Team','team',null,[['Editors','/editors/'],['Contributors','/contributors/'],['Special Contributors','/special-contributors/']]]];
 
   function api(res,params){var u=new URL(API+res+'/');u.searchParams.set('key',KEY);for(var k in params)u.searchParams.set(k,params[k]);return fetch(u).then(function(r){return r.json()})}
   function img(u,w){if(!u)return '';if(u.indexOf('/content/images/')>-1&&u.indexOf('/size/')<0)return u.replace('/content/images/','/content/images/size/w'+w+'/');return u}
@@ -37,7 +37,7 @@
   var newest=null,seen={};
   api('posts',{limit:24,include:'tags,authors',fields:FIELDS,filter:'tag:-dc-answers'}).then(function(d){
     var ps=d.posts;ps.forEach(function(p){seen[p.id]=1});newest=ps[0]&&ps[0].published_at;
-    var withImg=ps.filter(function(p){return p.feature_image});
+    var withImg=ps.filter(function(p){return p.feature_image&&!/-card-/.test(p.feature_image)});
     renderLead(withImg[0]);
     renderWire(ps.slice(0,14));
     var rest=withImg.filter(function(p){return p!==withImg[0]}).slice(0,6);
