@@ -10,7 +10,7 @@ OUT = os.path.join(T, 'dist', 'wdcm2')
 LEGACY = os.environ.get('WDCM_LEGACY') or os.path.join(T, 'legacy')  # ads.txt, ai.txt, news sitemap: must ship in every build
 assert os.path.exists(os.path.join(LEGACY, 'ads-txt.hbs')), 'legacy files missing: build would drop ads.txt and the news sitemap'
 MEDIA = 'https://rod-hue.github.io/wdcm-next/assets/'
-VERSION = '2.1.15'
+VERSION = '2.1.17'
 
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s):

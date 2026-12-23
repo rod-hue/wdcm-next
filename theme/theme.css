@@ -80,3 +80,13 @@
 /* Koenig card widths required by Ghost */
 .kg-width-wide{position:relative}.kg-width-full{position:relative}
 :root{--gh-font-heading:'Playfair Display',Georgia,serif;--gh-font-body:'Source Serif 4',Georgia,serif}
+
+/* Google Preferred Source badge (footer) */
+.wd-gps{display:flex;width:fit-content;align-items:center;gap:12px;margin:30px auto 6px;padding:10px 18px 10px 11px;border-radius:10px;background:var(--gold2,#e9d6a0);color:#0e1830;text-align:left;text-decoration:none;max-width:100%}
+.wd-gps:hover{background:#fff}
+.wd-gps:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wd-gps i{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.wd-gps svg{width:18px;height:18px;display:block}
+.wd-gps span{display:grid;gap:2px}
+.wd-gps b{font-size:15px;line-height:1.2;font-weight:700}
+.wd-gps small{font-size:12px;line-height:1.3}

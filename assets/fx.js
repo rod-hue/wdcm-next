@@ -68,8 +68,14 @@
 
   /* The Front Page: top stories rotation */
   var stage=document.getElementById('frStage');
-  if(stage){api('posts/',{limit:15,filter:'tag:-dc-answers+feature_image:-null',fields:'id,title,slug,feature_image,custom_excerpt,primary_tag,published_at',include:'tags'}).then(function(d){var ps=(d.posts||[]).filter(function(p){return p.feature_image&&!/-card-/.test(p.feature_image)}).slice(0,5);if(!ps.length)return;
+  var FRF='id,title,slug,feature_image,custom_excerpt,primary_tag,published_at';
+  /* slide 1 = newest Rod/Morganne feature while it is 10 days old or less; automated trending, evergreen, DC Answers and anything tagged #no-pin never pin */
+  var pin=stage?api('posts/',{limit:1,filter:'authors:[rod,morganne]+tag:-[trending,evergreen,dc-answers,hash-no-pin]+feature_image:-null',fields:FRF,include:'tags'}).then(function(d){return (d.posts||[]).filter(function(p){return Date.now()-new Date(p.published_at)<=864e6})}).catch(function(){return []}):null;
+  if(stage){Promise.all([pin,api('posts/',{limit:15,filter:'tag:-dc-answers+feature_image:-null',fields:FRF,include:'tags'})]).then(function(r){var top=r[0],d=r[1];var ps=top.concat((d.posts||[]).filter(function(p){return p.feature_image&&!/-card-/.test(p.feature_image)&&!top.some(function(t){return t.id===p.id})})).slice(0,5);if(!ps.length)return;
     stage.innerHTML=ps.map(function(p,i){return '<article class="fr-slide'+(i?'':' on')+'"><div class="bg"><img src="'+img(p.feature_image,2000)+'" alt=""'+(i?' loading="lazy"':'')+'></div><div class="fr-copy"><span class="n">0'+(i+1)+'</span><span class="tagpill">'+esc(p.primary_tag?p.primary_tag.name:'News')+'</span><h2>'+esc(p.title).split(' ').map(function(w){return '<span class="w"><span>'+w+'</span></span>'}).join(' ')+'</h2><p>'+esc(p.custom_excerpt||'')+'</p></div><a class="cover" data-cursor="Read" href="'+(window.WDCM_LIVE?'/'+p.slug+'/':'article.html?s='+encodeURIComponent(p.slug))+'" aria-label="'+esc(p.title)+'"></a></article>'}).join('');
+    /* tall portraits: show the whole photo beside (desktop) or above (phone) the headline, blurred copy behind */
+    [].forEach.call(stage.querySelectorAll('.bg img'),function(im){function chk(){if(!im.naturalWidth||im.naturalWidth/im.naturalHeight>1.1)return;var s=im.closest('.fr-slide');if(s.classList.contains('tall'))return;var c=document.createElement('img');c.className='fr-pic';c.alt='';c.src=im.currentSrc||im.src;s.insertBefore(c,s.querySelector('.fr-copy'));s.classList.add('tall')}
+      if(im.complete)chk();im.addEventListener('load',chk)});
     var bars=document.getElementById('frBars');bars.innerHTML=ps.map(function(_,i){return '<button aria-label="Story '+(i+1)+'"><i></i></button>'}).join('');
     var slides=[].slice.call(stage.children),bs=[].slice.call(bars.children),cur=0,tl=null,DUR=3.4;
     function go(i,dir){var prev=slides[cur];cur=(i+slides.length)%slides.length;var s=slides[cur];
